@@ -1,0 +1,129 @@
+import { useState } from "react";
+
+const questions = [
+  {
+    q: "썸 단계에서 나는?",
+    options: [
+      { text: "먼저 다가간다", type: "직진형" },
+      { text: "상대 반응을 본다", type: "신중형" },
+      { text: "밀당을 즐긴다", type: "밀당형" }
+    ]
+  },
+  {
+    q: "연애할 때 중요한 것은?",
+    options: [
+      { text: "감정과 설렘", type: "감성형" },
+      { text: "안정감", type: "안정형" },
+      { text: "재미와 자극", type: "자극형" }
+    ]
+  },
+  {
+    q: "싸움이 났을 때 나는?",
+    options: [
+      { text: "바로 푼다", type: "직진형" },
+      { text: "시간을 가진다", type: "신중형" },
+      { text: "상대 반응 본다", type: "밀당형" }
+    ]
+  },
+  {
+    q: "연인의 연락 스타일은?",
+    options: [
+      { text: "자주 연락", type: "감성형" },
+      { text: "적당히", type: "안정형" },
+      { text: "필요할 때만", type: "자극형" }
+    ]
+  },
+  {
+    q: "데이트 스타일은?",
+    options: [
+      { text: "계획적으로", type: "안정형" },
+      { text: "즉흥적으로", type: "자극형" },
+      { text: "분위기 따라", type: "감성형" }
+    ]
+  }
+];
+
+const results = {
+  "직진형": {
+    desc: "솔직하고 적극적인 연애 스타일",
+    match: "안정형",
+    celeb: "도깨비 - 김신"
+  },
+  "신중형": {
+    desc: "생각이 많고 깊은 연애 스타일",
+    match: "감성형",
+    celeb: "슬기로운 의사생활 - 안정원"
+  },
+  "밀당형": {
+    desc: "연애의 긴장감을 즐기는 스타일",
+    match: "직진형",
+    celeb: "사랑의 불시착 - 윤세리"
+  },
+  "감성형": {
+    desc: "감정과 분위기를 중시하는 스타일",
+    match: "신중형",
+    celeb: "그 해 우리는 - 국연수"
+  },
+  "안정형": {
+    desc: "편안하고 안정적인 연애를 추구",
+    match: "직진형",
+    celeb: "이상한 변호사 우영우 - 이준호"
+  },
+  "자극형": {
+    desc: "재미와 설렘을 추구하는 연애",
+    match: "감성형",
+    celeb: "펜트하우스 - 주단태"
+  }
+};
+
+export default function App() {
+  const [step, setStep] = useState(0);
+  const [answers, setAnswers] = useState([]);
+
+  const handleAnswer = (type) => {
+    const newAnswers = [...answers, type];
+    setAnswers(newAnswers);
+    setStep(step + 1);
+  };
+
+  const getResult = () => {
+    const count = {};
+    answers.forEach((a) => {
+      count[a] = (count[a] || 0) + 1;
+    });
+    return Object.keys(count).reduce((a, b) => (count[a] > count[b] ? a : b));
+  };
+
+  if (step >= questions.length) {
+    const result = getResult();
+    return (
+      <div className="p-6 max-w-xl mx-auto text-center">
+        <h1 className="text-2xl font-bold mb-4">당신의 연애 스타일</h1>
+        <p className="text-xl mb-2">{result}</p>
+        <p className="mb-4">{results[result].desc}</p>
+        <p>궁합이 좋은 스타일: {results[result].match}</p>
+        <p className="mt-4">잘 맞는 드라마 주인공: {results[result].celeb}</p>
+      </div>
+    );
+  }
+
+  const current = questions[step];
+
+  return (
+    <div className="p-6 max-w-xl mx-auto">
+      <h1 className="text-xl font-bold mb-6">연애 스타일 테스트</h1>
+      <p className="mb-4">{current.q}</p>
+      <div className="space-y-2">
+        {current.options.map((opt, i) => (
+          <button
+            key={i}
+            onClick={() => handleAnswer(opt.type)}
+            className="w-full p-3 bg-gray-100 rounded-xl hover:bg-gray-200"
+          >
+            {opt.text}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
